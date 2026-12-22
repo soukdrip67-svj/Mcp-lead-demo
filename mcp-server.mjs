@@ -3,8 +3,9 @@
 import readline from 'node:readline';
 import {TOOLS,TOOL_DEFS} from './agent.mjs';
 import {CONVENIENCE_TOOLS,CONVENIENCE_DEFS} from './convenience.mjs';
-const ALL={...TOOLS,...CONVENIENCE_TOOLS};
-const DEFS=[...CONVENIENCE_DEFS,...TOOL_DEFS]; // convenience tools listed first
+import {RUNTIME_TOOLS,RUNTIME_DEFS} from './runtime.mjs';
+const ALL={...TOOLS,...CONVENIENCE_TOOLS,...RUNTIME_TOOLS};
+const DEFS=[...CONVENIENCE_DEFS,...RUNTIME_DEFS,...TOOL_DEFS]; // convenience tools listed first
 const rl=readline.createInterface({input:process.stdin});
 const send=o=>process.stdout.write(JSON.stringify(o)+'\n');
 rl.on('line',line=>{let m;try{m=JSON.parse(line)}catch{return}

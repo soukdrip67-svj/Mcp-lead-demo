@@ -1,1 +1,20 @@
-{"bin":{"dubai-lead-agent-mcp":"./mcp-server.mjs"},"description":"Convenience-first MCP sample for Dubai real-estate leads: one messy input in, one ready-to-act packet out. Sample data, drafts only.","engines":{"node":">=18"},"license":"MIT","name":"dubai-lead-agent-mcp","scripts":{"demo":"node cli.mjs","start":"node mcp-server.mjs","test":"node test.mjs"},"type":"module","version":"2.0.0"}
+{
+  "bin": {
+    "dubai-lead-agent-mcp": "./mcp-server.mjs"
+  },
+  "description": "Convenience-first MCP sample for Dubai real-estate leads: one messy input in, one ready-to-act packet out. Sample data, drafts only.",
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "name": "dubai-lead-agent-mcp",
+  "scripts": {
+    "demo": "node cli.mjs",
+    "start": "node mcp-server.mjs",
+    "test": "node test.mjs",
+    "api": "node api-server.mjs",
+    "demo:real": "node cli.mjs demo-real"
+  },
+  "type": "module",
+  "version": "2.0.0"
+}

@@ -41,6 +41,23 @@ Partial leads still work — the packet tells you what to ask next.
 No environment variables. `quick_start` and `health_check` explain the rest
 from inside the server.
 
+## Feels like production, because it runs like production
+Like an RTA counter: every lead gets a **token** (KRP-1001), a **stage**
+(received → qualified → matched → awaiting approval → closed), an **SLA
+clock** (hot = 5 minutes) and a place in the queue. State persists to disk,
+duplicate leads return the same token instead of creating a second record,
+and every intake and approval lands in an audit log.
+
+```
+npm run api        # dashboard + REST API + WhatsApp webhook on :8787
+npm run demo:real  # token, SLA, approval, queue, in the terminal
+```
+POST /lead · GET /leads · GET /lead/KRP-1001 · POST /lead/KRP-1001/approve
+POST /webhook/whatsapp with free text: "budget 1.8m downtown 2br next month"
+Human approval is the only door out; approvals are idempotent and audited.
+Dispatches are simulated and labelled in sample mode — each one marks the
+exact spot a real WhatsApp/CRM/calendar API call plugs in.
+
 ## Everything else, when you want control
 Granular tools: discover_schema, search_properties, get_property,
 check_duplicate, qualify_lead, match_properties, draft_follow_up,

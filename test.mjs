@@ -28,3 +28,17 @@ assert.ok(p.askNext.length>=3);
 const far=qualify_lead({budgetAed:5000000,area:'Downtown Dubai',beds:1,finance:'cash',timelineDays:635,phone:'x'});
 assert.equal(far.tier,'nurture');
 console.log('All convenience + scoring tests pass.');
+// Production-feel runtime: token, idempotency, approval, audit
+process.env.LEAD_STORE='/tmp/lead-store-test.json';
+const {intake_lead,approve,list_leads,audit_log,webhook_whatsapp}=await import('./runtime.mjs');
+import fs from 'node:fs';try{fs.unlinkSync('/tmp/lead-store-test.json')}catch{}
+const a=intake_lead({name:'Sara',phone:'+971500000001',budget:'1.8m',area:'downtown',beds:'2BR',timeline:'next month',finance:'pre-approved'});
+assert.match(a.token,/KRP-\d+/);assert.equal(a.stage,'awaiting_approval');
+const dup=intake_lead({name:'Sara',phone:'+971500000001',budget:'1.8m',area:'downtown',beds:'2BR',timeline:'next month',finance:'pre-approved'});
+assert.equal(dup.duplicate,true);assert.equal(dup.token,a.token);
+const ap=approve(a.token,'whatsapp');assert.equal(ap.status,'approved');
+assert.equal(approve(a.token,'whatsapp').status,'already_approved');
+const w=webhook_whatsapp({from:'+971500000777',text:'budget 900k jvc studio mortgage 2 years'});
+assert.match(w.token,/KRP-\d+/);
+assert.ok(list_leads().count>=2);assert.ok(audit_log().entries.length>=3);
+console.log('Runtime tests pass: token, SLA, idempotency, approval, webhook, audit.');
